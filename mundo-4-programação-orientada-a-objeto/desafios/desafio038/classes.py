@@ -16,7 +16,7 @@ class Carrinho:
 
     @property
     def total(self):
-        return sum(p for p in self.produtos)
+        return sum(p.preco for p in self.produtos)
 
     def __add__(self, outro):
         if isinstance(outro, Produto):
@@ -28,8 +28,8 @@ class Carrinho:
 
     def __str__(self):
         linha = "\n" + "-" * 30
-        itens = ",".join((str(p) for p in self.produtos))
-        return f"{self.produtos} - Total: {formata_preco(self.total)}"
+        itens = "\n".join((str(p) for p in self.produtos))
+        return f"{itens}{linha}\nTotal: {formata_preco(self.total)}"
 
 def formata_preco(valor:float):
     import locale
